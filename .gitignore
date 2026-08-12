@@ -1,0 +1,22 @@
+# Legacy local engine checkout (engine now lives in the shared cache)
+/godot/
+
+# Workspace-mode outputs
+/out/
+
+# Project-local template output (if a game is nested in this repo)
+/export_templates/
+
+# Rust build artifacts
+/target/
+
+# Python virtualenv holding SCons (project, cache, or workspace)
+.venv/
+venv/
+
+# SCons / compiler junk that might land here
+*.obj
+*.o
+*.os
+.sconsign.dblite
+__pycache__/

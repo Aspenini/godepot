@@ -1,0 +1,54 @@
+# Starting point for a stripped 2D desktop template.
+#
+# Copy this next to your project.godot as `godepot.toml`, or into a workspace
+# `configs/<game>.toml`, then cut it down to what your game actually reaches for.
+# `godepot doctor` will tell you if you have cut too far.
+
+name = "my_game"
+description = "one line, shown by `godepot list`"
+godot = "4.7.1-stable" # or "4.7" for the latest patch, or "latest"
+platforms = ["windows", "linux"]
+arch = "x86_64"
+# out = "export_templates"      # relative to this file, or absolute
+
+[build]
+optimize = "size_extra" # none | speed | size | size_extra
+lto = "full"            # none | thin | full
+debug_symbols = false
+targets = ["release", "debug"]
+jobs = 0                # 0 = SCons default; -j overrides
+
+[features]
+# Anything not listed keeps the tool's default (see DEFAULT_FEATURES) or, failing
+# that, the engine's. Any other SCons boolean option can be added here as-is.
+disable_3d = true
+disable_navigation_2d = true
+vulkan = false # a 2D game on gl_compatibility does not need it
+opengl3 = true
+
+[modules]
+# Allowlist only — every engine module not named here is compiled out.
+enabled = [
+  "gdscript",
+  "godot_physics_2d",
+
+  # The three that make a window look like a Godot window. Leave any of them out
+  # and the build still succeeds: you get a game with no text, no font, or no
+  # control icons. "text_server_fb" is the small one; "text_server_adv" adds ICU
+  # and HarfBuzz for scripts that need real shaping.
+  "text_server_fb",
+  "freetype",
+  "svg",
+
+  # Add as your project needs them:
+  #   "jpg", "webp"          non-PNG images
+  #   "ogg", "vorbis", "mp3" audio beyond WAV (vorbis requires ogg)
+  #   "noise"                FastNoiseLite / NoiseTexture2D
+  #   "regex"                RegEx
+  #   "zip"                  ZIPReader / ZIPPacker
+  #   "mbedtls"              HTTPS
+  #   "glslang"              required when vulkan / d3d12 / metal is on
+  #   "multiplayer", "enet", "websocket", "webrtc", "upnp"
+  #   "theora"               VideoStreamPlayer (requires ogg and vorbis)
+  #   "interactive_music"    AudioStreamInteractive / Playlist / Synchronized
+]
