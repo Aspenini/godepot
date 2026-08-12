@@ -5,6 +5,7 @@ edition = "2024"
 rust-version = "1.85"
 description = "Build custom, stripped Godot export templates from per-project TOML configs"
 license = "MIT"
+repository = "https://github.com/Aspenini/godepot"
 readme = "README.md"
 keywords = ["godot", "gamedev", "build", "scons"]
 categories = ["command-line-utilities", "development-tools::build-utils"]
